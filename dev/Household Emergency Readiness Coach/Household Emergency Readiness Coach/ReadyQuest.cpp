@@ -94,6 +94,9 @@ void ReadyQuest::Run()
 			
 			// Awards 5 points for each correct knowledge check answer.
 			progress.AddPoints(lessonScore * LESSON_POINTS_PER_ANSWER);
+
+			// Saves progress after completing a lesson.
+			progress.SaveProgress();
 			
 			// Displays the points earned in green.
 			ConsoleColor::SetColor(ConsoleColor::GREEN);
@@ -124,6 +127,9 @@ void ReadyQuest::Run()
 					// Records the scenario and whether the decision was safe.
 					progress.CompleteScenario(
 						correct, scenario.GetScenarioName(scenarioMenuChoice));
+					
+					// Saves progress after completing a scenario.
+					progress.SaveProgress();
 
 					// Awards points for a safe decision.
 					if (correct)

@@ -243,6 +243,9 @@ void Household::Display()
 
     // Marks this emergency checklist as completed.
     checklistCompleted[emergencyIndex] = true;
+
+    // Saves household answers after completing a checklist.
+    SaveHousehold();
 }
 
 // Resets all five household preparedness checklists.
@@ -265,34 +268,50 @@ void Household::ResetHousehold()
     std::cout << "Household preparedness checklists have been reset.\n";
 }
 
+
 // Saves household preparedness answers to a file.
 void Household::SaveHousehold()
 {
+    std::ofstream outFile("ReadyQuestHousehold.txt");
+
+    // Checks whether the save file opened successfully.
+    if (outFile.is_open())
     {
-        std::ofstream outFile("ReadyQuestHousehold.txt");
+        // Writes version 2 so the program recognizes the new format.
+        outFile << 2 << "\n";
 
-        if (outFile.is_open())
+        // Saves all 25 preparation answers.
+        for (int i = 0; i < TOTAL_EMERGENCIES; i++)
         {
-            // Writes version 2 so the program recognizes the new format.
-            outFile << 2 << "\n";
-
-            // Saves all 25 preparation answers.
-            for (int i = 0; i < TOTAL_EMERGENCIES; i++)
+            for (int j = 0; j < TOTAL_PREPARATIONS; j++)
             {
-                for (int j = 0; j < TOTAL_PREPARATIONS; j++)
-                {
-                    outFile << preparations[i][j] << "\n";
-                }
+                outFile << preparations[i][j] << "\n";
             }
-
-            // Saves the completion status of all five checklists.
-            for (int i = 0; i < TOTAL_EMERGENCIES; i++)
-            {
-                outFile << checklistCompleted[i] << "\n";
-            }
-
-            outFile.close();
         }
+
+        // Saves the completion status of all five checklists.
+        for (int i = 0; i < TOTAL_EMERGENCIES; i++)
+        {
+            outFile << checklistCompleted[i] << "\n";
+        }
+
+        // Checks whether writing was successful.
+        if (!outFile)
+        {
+            std::cout << "Error: Household information could not be saved.\n";
+        }
+        else
+        {
+            std::cout << "Household information saved successfully!\n";
+        }
+
+        // Closes the file after writing.
+        outFile.close();
+    }
+    else
+    {
+        // Displays an error if the save file cannot be opened.
+        std::cout << "Error: Could not open the household save file.\n";
     }
 }
 

@@ -205,22 +205,27 @@ void ProgressTracker::SaveProgress()
 {
 	std::ofstream outFile("ReadyQuestProgress.txt");
 
+	// Checks whether the save file opened successfully
 	if (!outFile)
 	{
 		std::cout << "Unable to save progress.\n";
 		return;
 	}
 
+	// Saves the user's points and completed activities.
 	outFile << totalPoints << "\n";
 	outFile << completedLessons << "\n";
 	outFile << completedScenarios << "\n";
 	outFile << correctScenarioDecisions << "\n";
 
+
+	// Saves achievement status.
 	outFile << firstLessonEarned << "\n";
 	outFile << knowledgeChampionEarned << "\n";
 	outFile << safeDecisionEarned << "\n";
 	outFile << safetyExpertEarned << "\n";
 
+	// Saves completed lesson names
 	outFile << completedLessonNames.size() << "\n";
 
 	for (std::string lessonName : completedLessonNames)
@@ -228,6 +233,7 @@ void ProgressTracker::SaveProgress()
 		outFile << lessonName << "\n";
 	}
 
+	// Saves completed scenario names
 	outFile << completedScenarioNames.size() << "\n";
 
 	for (std::string scenarioName : completedScenarioNames)
@@ -235,6 +241,17 @@ void ProgressTracker::SaveProgress()
 		outFile << scenarioName << "\n";
 	}
 
+	// Checks whether all progress information was written successfully 
+	if (!outFile)
+	{
+		std::cout << "Unable to save progress.\n";
+	}
+	else
+	{
+		std::cout << "Progress saved successfully!\n";
+	}
+
+	// Closes the save file.
 	outFile.close();
 
 	std::cout << "Progress saved successfully!\n";
